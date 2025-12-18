@@ -5,11 +5,12 @@
 ![Java](https://img.shields.io/badge/Java-17-orange?style=for-the-badge&logo=java)
 ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.1.5-green?style=for-the-badge&logo=spring-boot)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-NeonDB-blue?style=for-the-badge&logo=postgresql)
+![Transactions](https://img.shields.io/badge/JDBC-Transactions-red?style=for-the-badge)
 ![License](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge)
 
-**A comprehensive full-stack multi-vendor e-commerce platform built with Java Spring Boot and JSP/Servlets**
+**A comprehensive full-stack multi-vendor e-commerce platform with JDBC Transaction Management, NeonDB PostgreSQL, and Strict MVC Architecture**
 
-[Features](#-features) • [Architecture](#-architecture) • [Setup](#-setup) • [API Documentation](#-api-documentation) • [Database](#-database-schema)
+[Quick Start](#-quick-start) • [Installation](#-installation--setup) • [Features](#-features) • [Architecture](#-architecture) • [API Documentation](#-rest-api-endpoints) • [Deployment](#-deployment)
 
 </div>
 
@@ -17,17 +18,17 @@
 
 ## 📋 Table of Contents
 
-1. [✨ Features](#-features)
-2. [🏗️ Architecture](#-architecture)
-3. [🛠️ Tech Stack](#-tech-stack)
-4. [🚀 Getting Started](#-getting-started)
-5. [📱 Web Pages](#-web-pages)
+1. [⚡ Quick Start](#-quick-start)
+2. [🛠️ Installation & Setup](#-installation--setup)
+3. [✨ Features](#-features)
+4. [🏗️ Architecture](#-architecture)
+5. [💾 Database Configuration](#-database-configuration)
 6. [🔌 REST API Endpoints](#-rest-api-endpoints)
-7. [💾 Database Schema](#-database-schema)
-8. [📁 Project Structure](#-project-structure)
-9. [🔧 Configuration](#-configuration)
-10. [🧪 Testing](#-testing)
-11. [📦 Deployment](#-deployment)
+7. [📁 Project Structure](#-project-structure)
+8. [🧪 Testing](#-testing)
+9. [📦 Deployment](#-deployment)
+10. [🔐 Transaction Management](#-transaction-management)
+11. [📚 Documentation](#-documentation)
 12. [🤝 Contributing](#-contributing)
 13. [📜 License](#-license)
 
@@ -98,95 +99,416 @@
 
 ---
 
-## 🛠️ Tech Stack
+## ⚡ Quick Start
 
-### Backend
-- **Framework:** Spring Boot 3.1.5
-- **Language:** Java 17+
-- **ORM:** Hibernate 6.2.13 with Spring Data JPA
-- **Build Tool:** Maven 3.9.11
-- **View Layer:** JSP (Java Server Pages) with JSTL
+Get the application running in 3 minutes:
 
-### Frontend (Views)
-- **Template Engine:** JSP with JSTL
-- **Styling:** Bootstrap 5.3
-- **JavaScript:** Vanilla JS for interactions
-- **Icons:** Bootstrap Icons
-
-### Database
-- **Primary DB:** PostgreSQL (NeonDB Serverless)
-- **Connection Pooling:** HikariCP
-- **Migration:** Hibernate DDL Auto
-
-### Additional Tools
-- **Dependency Management:** Maven
-- **Logging:** SLF4J
-- **Validation:** Hibernate Validator
-- **JSON Processing:** Jackson
-
----
-
-## 🚀 Getting Started
-
-### Prerequisites
-- Java 17+ (Download from [java.com](https://www.java.com/))
-- Maven 3.9+ (Included in project at `~/.maven/apache-maven-3.9.11`)
-- PostgreSQL (We use NeonDB - serverless PostgreSQL)
-- Git (Optional)
-
-### Installation
-
-1. **Clone/Navigate to Project**
-```bash
-cd "c:\Users\preet\Downloads\gocart-main\gocart-main - Copy"
-```
-
-2. **Build the Project**
-```bash
-mvn clean install -DskipTests
-```
-
-3. **Set Environment Variables**
-
-**Windows PowerShell:**
+### Step 1: Set Environment Variables (Windows PowerShell)
 ```powershell
-$env:DATABASE_URL='jdbc:postgresql://ep-super-credit-a19qp6vr.ap-southeast-1.aws.neon.tech:5432/neondb?user=neondb_owner&password=npg_4gfFD7yNVpxe&sslmode=require'
-$env:SERVER_PORT='8080'
+cd c:\Users\preet\Downloads\java3rd\ecommerce-java
+.\setup-env.ps1
 ```
 
-**Windows CMD:**
-```cmd
-set DATABASE_URL=jdbc:postgresql://ep-super-credit-a19qp6vr.ap-southeast-1.aws.neon.tech:5432/neondb?user=neondb_owner&password=npg_4gfFD7yNVpxe&sslmode=require
-set SERVER_PORT=8080
+The script will:
+- ✅ Set DATABASE_URL from your NeonDB credentials
+- ✅ Set DB_USERNAME and DB_PASSWORD  
+- ✅ Configure SERVER_PORT (8080)
+- ✅ Ask if you want to run Maven
+
+### Step 2: Run Application
+```powershell
+mvn spring-boot:run
 ```
 
-4. **Run the Application**
-```bash
+Or if using the JAR:
+```powershell
+mvn clean package
 java -jar target/gocart-0.1.0.jar
 ```
 
-5. **Access the Application**
+### Step 3: Access Application
 - **Home Page:** http://localhost:8080/
-- **Shop:** http://localhost:8080/shop
+- **Checkout:** http://localhost:8080/checkout
 - **API Base:** http://localhost:8080/api/
+
+**That's it! Application is running.** 🎉
 
 ---
 
-## 📱 Web Pages
+## 🛠️ Installation & Setup
 
-| Page | URL | Description |
-|------|-----|-------------|
-| **Home** | `/` | Landing page with featured products and stores |
-| **Shop** | `/shop` | Browse all products with add to cart |
-| **Product Detail** | `/product/{productId}` | Detailed product view with ratings |
-| **Shopping Cart** | `/cart` | Review and manage cart items |
-| **Checkout** | `/checkout` | Place orders with shipping/payment info |
-| **My Orders** | `/orders` | View order history and track status |
+### Prerequisites
+
+- **Java 17+** - Download from [oracle.com](https://www.oracle.com/java/technologies/downloads/)
+  ```powershell
+  java --version
+  ```
+
+- **Maven 3.9+** - Download from [maven.apache.org](https://maven.apache.org/)
+  ```powershell
+  mvn --version
+  ```
+
+- **NeonDB Account** - Free at [neon.tech](https://neon.tech)
+  - Create project and get connection string
+  - Credentials: `neondb_owner` / password from dashboard
+
+- **Git** (Optional) - For version control
+
+### Full Installation Guide
+
+#### 1️⃣ **Get NeonDB Connection Details**
+
+1. Go to https://neon.tech
+2. Sign in and create a project
+3. In your project, go to **Connection details**
+4. Copy the connection string (looks like: `postgresql://...@ep-xxx.neon.tech/neondb`)
+5. Note username: `neondb_owner` and password from reset dialog
+
+#### 2️⃣ **Navigate to Project Directory**
+
+```powershell
+cd c:\Users\preet\Downloads\java3rd\ecommerce-java
+```
+
+#### 3️⃣ **Configure Environment Variables Using Setup Script**
+
+**Option A: Interactive Setup (Recommended)**
+```powershell
+.\setup-env.ps1
+```
+
+The script will guide you and ask if you want to run Maven automatically.
+
+**Option B: Manual Setup**
+```powershell
+$env:DATABASE_URL = "postgresql://neondb_owner:PASSWORD@ep-xxx.neon.tech/neondb?sslmode=require"
+$env:DB_USERNAME = "neondb_owner"
+$env:DB_PASSWORD = "YOUR_PASSWORD"
+$env:SERVER_PORT = "8080"
+```
+
+Replace with your actual NeonDB credentials.
+
+**Option C: Quick Setup**
+```powershell
+.\setup-env-quick.ps1
+```
+
+(Edit the script first with your actual credentials)
+
+#### 4️⃣ **Build the Project**
+
+```powershell
+mvn clean package -DskipTests
+```
+
+This will:
+- Download all dependencies
+- Compile Java source code
+- Create executable JAR at `target/gocart-0.1.0.jar`
+- Takes 2-5 minutes first time
+
+#### 5️⃣ **Run the Application**
+
+**Using Maven:**
+```powershell
+mvn spring-boot:run
+```
+
+**Using JAR:**
+```powershell
+java -jar target/gocart-0.1.0.jar
+```
+
+**Output should show:**
+```
+[INFO] GoCartApplication          : Starting GoCartApplication v0.1.0
+[INFO] GoCartApplication          : Started GoCartApplication in 5.234 seconds
+```
+
+#### 6️⃣ **Verify Application is Running**
+
+Open browser and visit:
+- Home: http://localhost:8080/
+- Shop: http://localhost:8080/shop
+- Checkout: http://localhost:8080/checkout
+- API: http://localhost:8080/api/products
+
+**✅ Application is live!**
+
+---
+
+### 🛠️ Tech Stack
+
+#### Backend
+- **Framework:** Spring Boot 3.1.5
+- **Language:** Java 17+
+- **ORM:** Hibernate with Spring Data JPA
+- **Build Tool:** Maven 3.9+
+- **View Layer:** JSP with JSTL
+
+#### Frontend
+- **Template Engine:** JSP/JSTL
+- **CSS:** Bootstrap 5.3
+- **JavaScript:** Vanilla JS
+- **Icons:** Bootstrap Icons
+
+#### Database
+- **Database:** PostgreSQL (via NeonDB)
+- **Connection Pool:** HikariCP (10 connections)
+- **Transaction Management:** Spring @Transactional
+- **Isolation Level:** READ_COMMITTED
+
+#### Additional
+- **Logging:** SLF4J
+- **Validation:** Hibernate Validator
+- **JSON:** Jackson
+
+---
+
+### 📦 Database Configuration (NeonDB)
+
+#### Connection Details
+```yaml
+# application.yml automatically reads from environment variables:
+datasource:
+  url: ${DATABASE_URL}                    # NeonDB connection string
+  username: ${DB_USERNAME}                # neondb_owner
+  password: ${DB_PASSWORD}                # Your password
+  hikari:
+    maximum-pool-size: 10                 # Connection pool size
+    auto-commit: false                    # Transaction control
+    transaction-isolation: TRANSACTION_READ_COMMITTED
+```
+
+#### What Happens on Startup
+1. **Connection:** Spring connects to NeonDB using HikariCP
+2. **Schema Creation:** Hibernate creates tables (if not exist) via `ddl-auto: update`
+3. **Ready:** Application starts serving at http://localhost:8080
+
+#### Tables Auto-Created
+- `order_table` - Orders
+- `order_item` - Order line items
+- `product` - Products with inventory
+- `coupon` - Discount coupons
+- `user_table` - User accounts
+- `store` - Stores
+- `address` - Delivery addresses
+- `rating` - Product ratings
+
+---
+
+### 🔄 Transaction Management Features
+
+✅ **ACID Transactions** - All-or-nothing order placement
+✅ **Atomic Operations** - Order + Inventory reduced together  
+✅ **Automatic Rollback** - Errors revert all changes
+✅ **Data Consistency** - No partial orders in database
+✅ **Inventory Tracking** - Real-time stock management
+
+**See [Transactions](#-transaction-management) section for details.**
+
+---
+
+## � Web Pages & Routes
+
+| Page | Route | Purpose |
+|------|-------|---------|
+| **Home** | `/` | Landing page with featured products |
+| **Shop** | `/shop` | Browse products with filters and search |
+| **Product Detail** | `/product-detail?id={id}` | View detailed product info |
+| **Cart** | `/cart` | Manage shopping cart items |
+| **Checkout** | `/checkout` | Order finalization with summary |
 | **Login** | `/login` | User authentication |
-| **Register** | `/register` | Create new customer account |
-| **Pricing** | `/pricing` | View seller subscription plans |
-| **Admin Dashboard** | `/admin` | Platform administration |
-| **Store Dashboard** | `/store` | Vendor management portal |
+| **Register** | `/register` | User registration |
+| **Orders** | `/orders` | View order history |
+| **Pricing** | `/pricing` | Pricing and delivery information |
+| **Health Check** | `/health` | System status and database connectivity |
+
+---
+
+## 🔐 Transaction Management
+
+### What Are Transactions?
+
+Transactions ensure data consistency by treating multiple database operations as a single unit:
+- ✅ **All succeed** together (COMMIT)
+- ❌ **All fail** together (ROLLBACK)
+- No partial updates allowed
+
+### Order Placement Atomicity
+
+When a customer places an order, the system **atomically**:
+
+```
+START TRANSACTION
+├─ Create Order record
+├─ Create OrderItem records (line items)
+├─ Reduce Product inventory
+├─ Apply Coupon discount (if valid)
+└─ END TRANSACTION
+```
+
+**If ANY step fails:**
+- Order is not created
+- Inventory is not reduced
+- Database remains consistent
+
+**Without transactions:** A power failure could create order but not reduce inventory = data corruption
+
+### Implementation Details
+
+#### OrderDAO.java (Transaction Boundary)
+```java
+@Transactional  // Spring manages commit/rollback
+public Order createOrderWithInventoryReduction(
+    User user,
+    List<CartItem> cartItems,
+    Coupon coupon) {
+    
+    // 1. Validate stock
+    for (CartItem item : cartItems) {
+        Product product = findProduct(item.getId());
+        if (product.getQuantity() < item.getQuantity()) {
+            throw new InsufficientStockException();  // ROLLBACK triggered
+        }
+    }
+    
+    // 2. Create order
+    Order order = new Order();
+    order.setUser(user);
+    
+    // 3. Create line items & reduce inventory
+    for (CartItem item : cartItems) {
+        OrderItem orderItem = new OrderItem(item, order);
+        orderItemRepository.save(orderItem);
+        
+        Product product = findProduct(item.getId());
+        product.reduceQuantity(item.getQuantity());  // Atomic update
+        productRepository.save(product);
+    }
+    
+    // 4. Apply coupon
+    if (coupon != null) {
+        order.setCoupon(coupon);
+    }
+    
+    // 5. Save order
+    orderRepository.save(order);
+    
+    // All operations succeed or all rollback
+    return order;
+}
+```
+
+#### Transaction Configuration (application.yml)
+```yaml
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: true
+  datasource:
+    hikari:
+      auto-commit: false                # Explicit transaction control
+      transaction-isolation: TRANSACTION_READ_COMMITTED
+```
+
+### Error Handling
+
+```java
+try {
+    Order order = orderDAO.createOrderWithInventoryReduction(user, items, coupon);
+    return ResponseEntity.ok(new OrderResponse("Order placed", order));
+    
+} catch (InsufficientStockException e) {
+    // Transaction automatically rolled back
+    return ResponseEntity.badRequest()
+        .body(new ErrorResponse("Item out of stock"));
+        
+} catch (InvalidCouponException e) {
+    // Transaction automatically rolled back
+    return ResponseEntity.badRequest()
+        .body(new ErrorResponse("Invalid coupon"));
+}
+```
+
+### Isolation Levels
+
+**READ_COMMITTED** (Default):
+- Prevents "dirty reads" (reading uncommitted data)
+- Allows non-repeatable reads
+- Good for e-commerce (fast + safe enough)
+
+```
+Transaction 1: Read Price = $100
+Transaction 2: Update Price = $150 (COMMITS)
+Transaction 1: Read Price = $150 (NEW value) ✓ Non-repeatable
+```
+
+### Testing Transactions
+
+#### Unit Test Example
+```java
+@Test
+@Transactional
+void testOrderCreationRollsBackOnInsufficientStock() {
+    // Given
+    User user = createUser();
+    Product lowStockProduct = createProduct(quantity=1);
+    List<CartItem> cartItems = Arrays.asList(
+        new CartItem(lowStockProduct, quantity=5)  // Request 5, only 1 available
+    );
+    
+    // When & Then
+    assertThrows(InsufficientStockException.class, () -> {
+        orderDAO.createOrderWithInventoryReduction(user, cartItems, null);
+    });
+    
+    // Verify rollback: order not created, inventory unchanged
+    assertTrue(orderRepository.findAll().isEmpty());
+    assertEquals(1, lowStockProduct.getQuantity());
+}
+```
+
+#### Integration Test
+```java
+@Test
+@Transactional
+void testCompleteCheckoutFlow() {
+    // 1. Place order
+    OrderResponse response = checkoutController.placeOrder(checkoutRequest);
+    assertEquals(HttpStatus.OK, response.getStatus());
+    
+    // 2. Verify inventory reduced
+    Product product = productRepository.findById(productId);
+    assertEquals(originalQuantity - 2, product.getQuantity());
+    
+    // 3. Verify order created with items
+    Order order = orderRepository.findById(response.getOrderId());
+    assertEquals(1, order.getOrderItems().size());
+}
+```
+
+### Common Issues & Solutions
+
+**Issue:** `HibernateException: Detecting repeated column in mapping`
+```
+**Solution:** Ensure @Transactional is on service/DAO method, not controller
+```
+
+**Issue:** Orders created but inventory not reduced
+```
+**Solution:** Verify @Transactional annotation exists and database supports transactions
+```
+
+**Issue:** Slow order placement
+```
+**Solution:** Use SELECT ... FOR UPDATE to lock rows during transaction
+```
 
 ---
 

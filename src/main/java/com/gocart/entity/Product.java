@@ -39,6 +39,9 @@ public class Product {
     private Boolean inStock;
 
     @Column(nullable = false)
+    private Integer quantity;
+
+    @Column(nullable = false)
     private String storeId;
 
     @Column(nullable = false, updatable = false)
@@ -64,10 +67,53 @@ public class Product {
         if (this.inStock == null) {
             this.inStock = true;
         }
+        if (this.quantity == null) {
+            this.quantity = 0;
+        }
     }
 
     @PreUpdate
     public void preUpdate() {
         this.updatedAt = LocalDateTime.now();
     }
+
+    /**
+     * Reduce product quantity by specified amount
+     * @param quantityToReduce Amount to reduce
+     * @return true if reduction was successful, false if insufficient stock
+     */
+    public boolean reduceQuantity(Integer quantityToReduce) {
+        if (quantityToReduce == null || quantityToReduce <= 0) {
+            return false;
+        }
+        if (this.quantity == null) {
+            this.quantity = 0;
+        }
+        if (this.quantity < quantityToReduce) {
+            return false;
+        }
+        this.quantity -= quantityToReduce;
+        
+        // Update inStock status based on quantity
+        if (this.quantity <= 0) {
+            this.inStock = false;
+        }
+        return true;
+    }
+
+    /**
+     * Increase product quantity by specified amount
+     * @param quantityToAdd Amount to add
+     */
+    public void increaseQuantity(Integer quantityToAdd) {
+        if (quantityToAdd == null || quantityToAdd <= 0) {
+            return;
+        }
+        if (this.quantity == null) {
+            this.quantity = 0;
+        }
+        this.quantity += quantityToAdd;
+        this.inStock = true;
+    }
 }
+

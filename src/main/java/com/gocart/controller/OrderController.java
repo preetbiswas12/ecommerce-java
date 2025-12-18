@@ -29,6 +29,7 @@ public class OrderController {
     }
 
     @PostMapping
+    @SuppressWarnings("deprecation")
     public ResponseEntity<Order> createOrder(@RequestBody Order order) {
         return ResponseEntity.status(HttpStatus.CREATED).body(orderService.createOrder(order));
     }
